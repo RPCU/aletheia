@@ -30,6 +30,8 @@ export default defineConfig({
       { text: 'Kubernetes', link: '/kubernetes/' },
       { text: 'OpenStack', link: '/openstack/' },
       { text: 'GitOps', link: '/gitops/' },
+      { text: 'Production', link: '/production/' },
+      { text: 'Operations', link: '/operations/' },
       { text: 'Infrastructure Notes', link: '/infrastructure-notes' },
     ],
 
@@ -170,6 +172,37 @@ export default defineConfig({
               ],
             },
           ],
+        },
+        {
+          text: 'Production',
+          items: [
+            { text: 'Overview', link: '/production/' },
+            { text: 'Applications', link: '/production/applications' },
+            { text: 'Adding an Application', link: '/production/adding-an-app' },
+            { text: 'Single Sign-On', link: '/production/single-sign-on' },
+          ],
+        },
+        {
+          text: 'Backups',
+          items: [
+            { text: 'Overview', link: '/backups/' },
+            { text: 'Restoring', link: '/backups/restore' },
+            { text: 'Garage', link: '/backups/garage' },
+          ],
+        },
+        {
+          text: 'Operations',
+          items: [
+            { text: 'Overview', link: '/operations/' },
+            { text: 'Monitoring and Alerts', link: '/operations/monitoring' },
+            { text: 'Secrets and Vault', link: '/operations/secrets' },
+            { text: 'Storage', link: '/operations/storage' },
+            { text: 'Troubleshooting', link: '/operations/troubleshooting' },
+          ],
+        },
+        {
+          text: 'Developer Platform',
+          items: [{ text: 'Overview', link: '/platform/' }],
         },
         {
           text: 'Infrastructure Notes',

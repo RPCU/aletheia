@@ -23,9 +23,9 @@ Argus is our GitOps implementation that provides:
 4. **Reconcile** - FluxCD detects changes and applies them automatically
 5. **Verify** - Monitor deployment status and health
 
-## Two-Cluster Architecture
+## Architecture
 
-Argus manages two distinct clusters from a single Git repository:
+Argus directly manages two clusters from a single Git repository. The others (`production`, `platform`, `test`) are created by the management cluster and receive their components as [add-ons](../workload-clusters/addons.md):
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -55,3 +55,5 @@ Argus manages two distinct clusters from a single Git repository:
 - [Management Cluster](./fluxcd/management-cluster.md) - CAPI management cluster setup
 - [OpenStack Cluster](./fluxcd/openstack-cluster.md) - Production OpenStack cluster
 - [Cluster API Pivot](./fluxcd/capi-pivot.md) - Bootstrap with kind, pivot to OpenStack VMs
+
+The other GitOps repositories have their own sections: [Production](../production/) (Atlas) and [Developer Platform](../platform/) (Hestia).
