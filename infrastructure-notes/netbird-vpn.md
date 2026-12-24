@@ -27,3 +27,7 @@ netbird-wg0             — Operator VPN mesh (100.x.x.x/32)
 ```
 
 Operators on the Netbird network can reach: Kubernetes API, OpenStack API endpoints (`*.rpcu.vpn` via dnsmasq), and SSH into any node. No port-forwarding rules needed — Netbird handles NAT traversal automatically.
+
+The internal addresses of the other clusters (`*.mgmt.rpcu.lan`, `*.production.rpcu.lan`, `*.platform.rpcu.lan`) work too. They are listed on the Internal page of [home.rpcu.io](https://home.rpcu.io/internal).
+
+It only works in that direction: pods can't open connections to machines that are only on NetBird, which is why [backups](../backups/garage.md) use a public address.

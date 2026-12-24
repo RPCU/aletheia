@@ -34,9 +34,29 @@ Pushes RBAC bindings and a Kamaji kubelet workaround. Opt-in via `sveltos.argus.
 
 **`oidc-rbac`** (`ContinuousWithDriftDetection`) deploys:
 
-- `ClusterRoleBinding` mapping the `kube-admin` Zitadel group to `cluster-admin`
-- `ClusterRoleBinding` mapping the `kube-user` Zitadel group to `cluster-admin`
+- Administrator access for the `kube-admin` Zitadel group, and for every group listed in the Cluster's `chihiro.io/groups` annotation
+- With the `kyverno` add-on enabled as well, a restricted version of that access, which protects the cluster's own components and their secrets
 - `ClusterRole` + `ClusterRoleBinding` for kube-apiserver → kubelet proxy access (workaround for [clastix/kamaji#1171](https://github.com/clastix/kamaji/issues/1171) — Kamaji does not call kubeadm's `AllowAPIServerToAccessKubeletAPI` phase, so `kubectl logs`/`exec`/`port-forward` break without this)
+
+### All add-ons
+
+Each is enabled with the label `sveltos.argus.rpcu.io/<name>: enabled` on the `Cluster`. The most useful ones:
+
+| Label                   | Adds                                                       |
+| ----------------------- | ---------------------------------------------------------- |
+| `cilium`                | Networking. Needed by every cluster                        |
+| `oidc-rbac`             | Login with Zitadel                                         |
+| `kyverno`               | Guardrails around that access                              |
+| `openstack-integration` | Load balancers (Octavia) and volumes (Cinder)              |
+| `csi-driver-nfs`        | [Volumes shared by several pods](../operations/storage.md) |
+| `vault-auth`            | [Secrets from Vault](../operations/secrets.md)             |
+| `cert-manager`          | Certificates signed by Vault for `*.<cluster>.rpcu.lan`    |
+| `gateway-api`           | A gateway for `*.<cluster>.rpcu.lan`. Needs `cert-manager` |
+| `external-dns`          | DNS records for `<cluster>.rpcu.lan`                       |
+| `monitoring`            | [Metrics and alerts](../operations/monitoring.md)          |
+| `dragonfly`             | Operator for Dragonfly, a Redis replacement                |
+| `openchoreo-data-plane` | Lets the [developer platform](../platform/) deploy there   |
+| `capi-management`       | Turns the cluster into a management cluster                |
 
 ## Lifecycle
 
@@ -45,7 +65,7 @@ The typical bootstrap sequence on a new workload cluster:
 1. Sveltos installs **Cilium** → pods can schedule
 2. Sveltos installs **Flux** → GitOps is operational
 3. Sveltos pushes **OIDC RBAC** → users can authenticate
-4. Flux takes over reconciling application workloads from Argus
+4. Flux takes over reconciling the cluster's components from Argus. Applications come from their own repository, such as [Atlas](../production/)
 
 Sveltos stays in the loop for drift detection on the infrastructure it deployed.
 

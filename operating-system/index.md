@@ -24,7 +24,7 @@ Hephaestus is designed exclusively for systems utilizing **UEFI (Unified Extensi
 Hephaestus defines several specialized profiles acting as the pillars of our infrastructure:
 
 - **`lucy`, `makise`, `quinn`**: These three profiles form the **Baremetal Kubernetes Cluster**. They are dedicated exclusively to hosting the OpenStack Control Plane.
-- **`sunraku`**: A specialized profile dedicated to hosting the **Netbird VPN Server**, securing network access to the infrastructure.
+- **`sunraku`**: A specialized profile for a VPS hosting the **Netbird VPN Server**, securing network access to the infrastructure. It also stores the clusters' [backups](../backups/garage.md).
 - **`generic`**: The default fallback profile applied during fresh installations, intended as a blank canvas for further customization.
 
 ## Core Advantages of NixOS
