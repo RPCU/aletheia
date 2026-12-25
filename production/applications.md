@@ -36,7 +36,7 @@ All of these need a Zitadel login and are at `<name>.production.rpcu.lan`.
 
 ## Game servers
 
-Don't Starve Together and Palworld (currently switched off) live in the `gaming` namespace and are reached through playit.gg tunnels, not through the gateways. They are **not backed up**.
+Don't Starve Together and Palworld (both currently switched off) live in the `gaming` namespace and are reached through playit.gg tunnels, not through the gateways. They are **not backed up**.
 
 ## How the media stack fits together
 
