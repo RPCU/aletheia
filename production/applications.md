@@ -14,7 +14,6 @@
 | Omnibus       | [omnibus.rpcu.io](https://omnibus.rpcu.io)       | Request and manage comics                                     |
 | Dawarich      | [dawarich.rpcu.io](https://dawarich.rpcu.io)     | Location history                                              |
 | AirTrail      | [airtrail.rpcu.io](https://airtrail.rpcu.io)     | Flight log                                                    |
-| Twenty        | [twenty.rpcu.io](https://twenty.rpcu.io)         | Customers, contacts and deals (CRM)                           |
 | SparkyFitness | [fit.rpcu.io](https://fit.rpcu.io)               | Fitness and nutrition                                         |
 | ntfy          | [ntfy.rpcu.io](https://ntfy.rpcu.io)             | Push notifications                                            |
 | zot           | [zot.rpcu.io](https://zot.rpcu.io)               | Container registry                                            |
@@ -22,7 +21,7 @@
 
 ## Internal
 
-All of these sit behind a Zitadel login proxy at `<name>.production.rpcu.lan`.
+All of these need a Zitadel login and are at `<name>.production.rpcu.lan`.
 
 | Application                     | Purpose                                                          |
 | ------------------------------- | ---------------------------------------------------------------- |
@@ -31,6 +30,7 @@ All of these sit behind a Zitadel login proxy at `<name>.production.rpcu.lan`.
 | Bazarr                          | Subtitles                                                        |
 | qBittorrent                     | Downloads, through a VPN                                         |
 | Jellystat                       | Jellyfin statistics                                              |
+| Twenty                          | Customers, contacts and deals (CRM)                              |
 | [VolSync](../backups/web-ui.md) | Backups of volumes and databases: view, start, download, restore |
 | [Garage](../backups/garage.md)  | Backup storage administration                                    |
 
