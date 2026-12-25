@@ -186,6 +186,7 @@ export default defineConfig({
           text: 'Backups',
           items: [
             { text: 'Overview', link: '/backups/' },
+            { text: 'Web interface', link: '/backups/web-ui' },
             { text: 'Restoring', link: '/backups/restore' },
             { text: 'Garage', link: '/backups/garage' },
           ],

@@ -23,14 +23,15 @@
 
 All of these sit behind a Zitadel login proxy at `<name>.production.rpcu.lan`.
 
-| Application                    | Purpose                             |
-| ------------------------------ | ----------------------------------- |
-| Radarr, Sonarr                 | Film and series library management  |
-| Prowlarr                       | Indexers for the applications above |
-| Bazarr                         | Subtitles                           |
-| qBittorrent                    | Downloads, through a VPN            |
-| Jellystat                      | Jellyfin statistics                 |
-| [Garage](../backups/garage.md) | Backup storage administration       |
+| Application                     | Purpose                                       |
+| ------------------------------- | --------------------------------------------- |
+| Radarr, Sonarr                  | Film and series library management            |
+| Prowlarr                        | Indexers for the applications above           |
+| Bazarr                          | Subtitles                                     |
+| qBittorrent                     | Downloads, through a VPN                      |
+| Jellystat                       | Jellyfin statistics                           |
+| [VolSync](../backups/web-ui.md) | Volume backups: view, start, download, delete |
+| [Garage](../backups/garage.md)  | Backup storage administration                 |
 
 ## Game servers
 

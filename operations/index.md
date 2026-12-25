@@ -22,14 +22,15 @@ They depend on each other from top to bottom. Kamaji control planes run inside `
 
 ## Where to look
 
-| Address                                                          | What                |
-| ---------------------------------------------------------------- | ------------------- |
-| [grafana.mgmt.rpcu.lan](https://grafana.mgmt.rpcu.lan)           | Metrics and alerts  |
-| [vault.mgmt.rpcu.lan](https://vault.mgmt.rpcu.lan)               | Secrets             |
-| [os.rpcu.vpn](https://os.rpcu.vpn)                               | OpenStack (Horizon) |
-| [ceph.rpcu.vpn](https://ceph.rpcu.vpn)                           | Storage             |
-| [garage.production.rpcu.lan](https://garage.production.rpcu.lan) | Backup storage      |
-| [chihiro.rpcu.io](https://chihiro.rpcu.io)                       | Clusters            |
+| Address                                                            | What                |
+| ------------------------------------------------------------------ | ------------------- |
+| [grafana.mgmt.rpcu.lan](https://grafana.mgmt.rpcu.lan)             | Metrics and alerts  |
+| [vault.mgmt.rpcu.lan](https://vault.mgmt.rpcu.lan)                 | Secrets             |
+| [os.rpcu.vpn](https://os.rpcu.vpn)                                 | OpenStack (Horizon) |
+| [ceph.rpcu.vpn](https://ceph.rpcu.vpn)                             | Storage             |
+| [volsync.production.rpcu.lan](https://volsync.production.rpcu.lan) | Volume backups      |
+| [garage.production.rpcu.lan](https://garage.production.rpcu.lan)   | Backup storage      |
+| [chihiro.rpcu.io](https://chihiro.rpcu.io)                         | Clusters            |
 
 All but the last need [NetBird](../infrastructure-notes/netbird-vpn.md).
 
