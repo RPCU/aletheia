@@ -23,13 +23,13 @@ Each keeps **7 daily and 4 weekly** copies. All of them are encrypted by [restic
 
 ## What is not
 
-| What                                   | Why                                                                                                                |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Films, series, comics (`media` volume) | Too large, can be downloaded again                                                                                 |
-| Game servers                           | Deliberate choice                                                                                                  |
-| Caches, Redis                          | Rebuilt by the applications                                                                                        |
-| etcd                                   | Not yet sent off-site. Production's Kamaji datastore has a daily local snapshot (7 kept), on the same Ceph storage |
-| The developer platform's database      | Not yet                                                                                                            |
+| What                                   | Why                                                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Films, series, comics (`media` volume) | Too large, can be downloaded again                                                                      |
+| Game servers                           | Deliberate choice                                                                                       |
+| Caches, Redis                          | Rebuilt by the applications                                                                             |
+| etcd                                   | Deliberate choice. The Kamaji datastores have a daily local snapshot (7 kept), on the same Ceph storage |
+| The developer platform's database      | Not yet                                                                                                 |
 
 There is also only **one** off-site copy. Losing `sunraku` loses the backups, though not the live data.
 
@@ -58,7 +58,7 @@ Grafana sends a Discord message when:
 | `BackupDatabaseMissed` | The last good Postgres or Vault backup is over 27 hours old |
 | `BackupControllerDown` | VolSync has stopped reporting                               |
 
-To look yourself:
+To look yourself, open the [web interface](./web-ui.md), or:
 
 ```bash
 kubectl get replicationsource -A          # volumes: last and next run
@@ -72,7 +72,7 @@ kubectl get cronjob -A | grep backup      # databases
 Copy a file in `infrastructure/backups/volumes/` and list it in `kustomization.yaml`. Change:
 
 - the names, the namespace, and `sourcePVC`
-- the end of `RESTIC_REPOSITORY`: **one repository per volume**
+- the end of `RESTIC_REPOSITORY`: **one repository per volume**, with the same name as the `ReplicationSource`, or the web interface won't find it
 - `schedule`: 6 minutes after the last one
 - `moverSecurityContext`: the user that owns the files. Check with `ls -ln` inside the application
 

@@ -18,7 +18,7 @@ Zitadel puts them in the `groups` claim of the login token. The groups themselve
 
 ### The application supports OIDC
 
-Preferred. The application talks to Zitadel itself, so it knows who the user is. Jellyfin, Seerr, Komga, Dawarich, AirTrail, SparkyFitness, Omnibus, Jellysweep and zot work this way.
+Preferred. The application talks to Zitadel itself, so it knows who the user is. Jellyfin, Seerr, Komga, Dawarich, AirTrail, SparkyFitness, Omnibus, Jellysweep, the VolSync interface and zot work this way.
 
 If the application maps groups to roles, enable role assertion on its `Oidc` resource so the `groups` claim is sent.
 
