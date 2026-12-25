@@ -13,11 +13,11 @@ Without the first two, the backups **cannot be read by anyone**. Store them in a
 
 ## What is backed up
 
-| What                                                                                                                                                               | How                                                              | When (UTC)    | Repository       |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | ------------- | ---------------- |
-| Vault                                                                                                                                                              | Raft snapshot                                                    | 01:50         | `vault-mgmt`     |
-| Postgres: Dawarich, AirTrail, SparkyFitness, Jellystat                                                                                                             | `pg_dump`                                                        | 02:10 – 02:40 | `postgres-<app>` |
-| Volumes: Jellyfin, Seerr, Radarr, Sonarr, Prowlarr, Bazarr, Komga, Omnibus, qBittorrent, Jellysweep, ntfy, and the uploads of Dawarich, AirTrail and SparkyFitness | Volume snapshot, with [VolSync](https://volsync.readthedocs.io/) | 04:15 – 05:39 | `<volume name>`  |
+| What                                                                                                                                                                       | How                                                              | When (UTC)    | Repository       |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------- | ---------------- |
+| Vault                                                                                                                                                                      | Raft snapshot                                                    | 01:50         | `vault-mgmt`     |
+| Postgres: Dawarich, AirTrail, SparkyFitness, Jellystat, Twenty                                                                                                             | `pg_dump`                                                        | 02:10 – 02:50 | `postgres-<app>` |
+| Volumes: Jellyfin, Seerr, Radarr, Sonarr, Prowlarr, Bazarr, Komga, Omnibus, qBittorrent, Jellysweep, ntfy, and the uploads of Dawarich, AirTrail, SparkyFitness and Twenty | Volume snapshot, with [VolSync](https://volsync.readthedocs.io/) | 04:15 – 06:03 | `<volume name>`  |
 
 Each keeps **7 daily and 4 weekly** copies. All of them are encrypted by [restic](https://restic.net/) before leaving the cluster.
 
