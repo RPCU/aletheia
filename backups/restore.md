@@ -69,6 +69,8 @@ flux resume kustomization atlas -n flux-system
 
 ## A Postgres database
 
+Use the [web interface](./web-ui.md#restoring-a-database): it takes a safety backup and changes nothing if it fails. The manual way below is for when it isn't available, or to restore next to the live database.
+
 This example uses AirTrail (namespace and database `airtrail`).
 
 **1. Fetch the dump.** Garage only accepts the servers' addresses, so this goes through a temporary pod. Save as `fetch.yaml` and apply it:
