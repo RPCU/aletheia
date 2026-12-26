@@ -276,6 +276,14 @@ It is not a Linux shell: there are no variables, `;` or `>`, and no text editor.
 
 Each terminal is a throwaway pod, removed when you leave. You can have three open. They close after 30 minutes without typing, and after 2 hours at most. If the button is missing on a cluster you can normally use, sign out and in again.
 
+## Security
+
+Chihiro only has the right to read. When you create, change or delete a cluster, it uses your own login, so Kubernetes decides what you may do. Someone who broke into Chihiro would gain no power over the clusters through its account.
+
+It also protects itself: once started it can't run programs or change files, sign-in sessions are encrypted, and requests coming from other websites are refused.
+
+If a change fails with "your sign-in has expired", sign out and in again.
+
 ## Runtime configuration (environment variables)
 
 Environment variables in the Deployment wire up secrets and runtime dependencies. Where an env var maps to a `config.yaml` key, **the env var wins when set** — this is how per-environment values and secrets are injected without editing the ConfigMap.
