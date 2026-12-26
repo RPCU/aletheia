@@ -7,12 +7,29 @@
 | Back up now | Starts a backup right away. The next scheduled one still happens             |
 | Browse      | Opens the folders of a backup (volumes)                                      |
 | Download    | Saves one file as it is, a folder as a `.zip`, a database as a `.dump`       |
-| Restore     | Puts a database back to a backup (databases only)                            |
+| Restore     | Puts a volume or a database back to a backup                                 |
 | Keep (pin)  | Protects a backup from the automatic cleanup, until you unpin or delete it   |
 | Delete      | Removes one backup for good. The space comes back at the next weekly cleanup |
 
 ::: tip Before a risky change
 Click **Back up now**, wait for "is backed up", then **pin** the new backup. Without the pin, the next backup of the same day replaces it.
+:::
+
+## Restoring a volume
+
+Open the volume, click the restore icon next to a backup, and type the volume's name. It then:
+
+1. stops the application
+2. backs up its **current** files, marked `Before restore`
+3. puts the files of the chosen backup back, and removes those that aren't in it
+4. starts the application, even if the restore failed
+
+The application is down for a few minutes, longer for a large volume. You can close the page meanwhile. To undo a restore, restore the `Before restore` backup. The backup you restored is pinned, so the cleanup can't remove it midway: unpin it when you no longer need it.
+
+If the application also has a database, that is a separate backup. Restore both to the same day.
+
+::: details How the application stays stopped
+Its Deployment isn't changed, because Flux would change it back. A cluster policy keeps new pods that use the volume waiting (`SchedulingGated`) until the restore is over.
 :::
 
 ## Restoring a database
@@ -37,7 +54,7 @@ kubectl -n airtrail rollout restart deployment airtrail
 ## What it doesn't do
 
 - **Schedules, retention, new volumes**: these stay in Git. See [Adding a backup](./index.md#adding-a-backup).
-- **Restoring a volume**: follow [Restoring](./restore.md). To get one file back, downloading it here is enough.
+- **Restoring next to the original**, to look at a backup first: follow [Restoring](./restore.md). To get one file back, downloading it here is enough.
 - **Vault**: see [Restoring](./restore.md#vault).
 
 ## Good to know
@@ -45,7 +62,7 @@ kubectl -n airtrail rollout restart deployment airtrail
 - Three backups can run at once, because each one takes [disk slots](../operations/storage.md#disk-slots-per-worker) on a worker.
 - A session lasts 8 hours. Someone who loses the `rpcu-admin` role keeps access until theirs ends.
 - Creations, restores, deletions, pins and downloads are logged with the person's name. In the logs, look for `audit`.
-- The application can only start the backup and restore jobs defined in Atlas (`infrastructure/backups/postgres/`). A cluster policy refuses anything else.
+- The application can only restore a volume from its own backups, and only start the database jobs defined in Atlas (`infrastructure/backups/`). Cluster policies refuse anything else.
 
 ## How it is deployed
 
