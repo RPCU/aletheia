@@ -32,6 +32,7 @@ export default defineConfig({
       { text: 'GitOps', link: '/gitops/' },
       { text: 'Production', link: '/production/' },
       { text: 'Operations', link: '/operations/' },
+      { text: 'Services', link: '/services/actual-budget' },
       { text: 'Infrastructure Notes', link: '/infrastructure-notes' },
     ],
 
@@ -204,6 +205,10 @@ export default defineConfig({
         {
           text: 'Developer Platform',
           items: [{ text: 'Overview', link: '/platform/' }],
+        },
+        {
+          text: 'Services',
+          items: [{ text: 'Actual Budget', link: '/services/actual-budget' }],
         },
         {
           text: 'Infrastructure Notes',
