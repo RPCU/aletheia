@@ -4,21 +4,21 @@
 
 ## Public
 
-| Application   | Address                                            | Purpose                                                           |
-| ------------- | -------------------------------------------------- | ----------------------------------------------------------------- |
-| Home          | [home.rpcu.io](https://home.rpcu.io)               | Directory of everything else (Glance)                             |
-| Jellyfin      | [jellyfin.rpcu.io](https://jellyfin.rpcu.io)       | Watch films and series                                            |
-| Seerr         | [seerr.rpcu.io](https://seerr.rpcu.io)             | Request films and series                                          |
-| Jellysweep    | [jellysweep.rpcu.io](https://jellysweep.rpcu.io)   | See what will be deleted, keep or request deletion                |
-| Komga         | [komga.rpcu.io](https://komga.rpcu.io)             | Read comics and manga                                             |
-| Omnibus       | [omnibus.rpcu.io](https://omnibus.rpcu.io)         | Request and manage comics                                         |
-| Dawarich      | [dawarich.rpcu.io](https://dawarich.rpcu.io)       | Location history                                                  |
-| AirTrail      | [airtrail.rpcu.io](https://airtrail.rpcu.io)       | Flight log                                                        |
-| Vaultwarden   | [vaultwarden.rpcu.io](https://vaultwarden.rpcu.io) | Passwords, for people given access; works with the Bitwarden apps |
-| SparkyFitness | [fit.rpcu.io](https://fit.rpcu.io)                 | Fitness and nutrition                                             |
-| ntfy          | [ntfy.rpcu.io](https://ntfy.rpcu.io)               | Push notifications                                                |
-| zot           | [zot.rpcu.io](https://zot.rpcu.io)                 | Container registry                                                |
-| Chihiro       | [chihiro.rpcu.io](https://chihiro.rpcu.io)         | [Create and manage clusters](../workload-clusters/chihiro.md)     |
+| Application   | Address                                            | Purpose                                                       |
+| ------------- | -------------------------------------------------- | ------------------------------------------------------------- |
+| Home          | [home.rpcu.io](https://home.rpcu.io)               | Directory of everything else (Glance)                         |
+| Jellyfin      | [jellyfin.rpcu.io](https://jellyfin.rpcu.io)       | Watch films and series                                        |
+| Seerr         | [seerr.rpcu.io](https://seerr.rpcu.io)             | Request films and series                                      |
+| Jellysweep    | [jellysweep.rpcu.io](https://jellysweep.rpcu.io)   | See what will be deleted, keep or request deletion            |
+| Komga         | [komga.rpcu.io](https://komga.rpcu.io)             | Read comics and manga                                         |
+| Omnibus       | [omnibus.rpcu.io](https://omnibus.rpcu.io)         | Request and manage comics                                     |
+| Dawarich      | [dawarich.rpcu.io](https://dawarich.rpcu.io)       | Location history                                              |
+| AirTrail      | [airtrail.rpcu.io](https://airtrail.rpcu.io)       | Flight log                                                    |
+| Vaultwarden   | [vaultwarden.rpcu.io](https://vaultwarden.rpcu.io) | Passwords, works with the Bitwarden apps                      |
+| SparkyFitness | [fit.rpcu.io](https://fit.rpcu.io)                 | Fitness and nutrition                                         |
+| ntfy          | [ntfy.rpcu.io](https://ntfy.rpcu.io)               | Push notifications                                            |
+| zot           | [zot.rpcu.io](https://zot.rpcu.io)                 | Container registry                                            |
+| Chihiro       | [chihiro.rpcu.io](https://chihiro.rpcu.io)         | [Create and manage clusters](../workload-clusters/chihiro.md) |
 
 ## Internal
 
