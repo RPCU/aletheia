@@ -44,14 +44,18 @@ Mimir's compactor shows why: its scratch volume was on Ceph and too small, so it
 
 ## Disk slots per worker
 
-A worker VM can only have a limited number of volumes attached. One was **full at 19**, with `No more available PCI slots` in Nova's logs. New pods with a volume then wait in `ContainerCreating` until a slot frees up.
+A worker VM takes up to **60 volumes**. Kubernetes knows this limit and doesn't send more to a full worker: the pod stays `Pending` with `exceed max volume count`.
+
+This needs a worker image with `hw_disk_bus=scsi` and `hw_scsi_model=virtio-scsi`. VMs from older images are full at about 24, with `No more available PCI slots` in Nova's logs and pods waiting in `ContainerCreating`.
+
+To count the volumes on each worker:
 
 ```bash
 kubectl get volumeattachment --no-headers | awk '{print $4}' | sort | uniq -c
 ```
 
 ::: warning
-Production normally has 14 volumes on each of its two workers. If one worker is lost, the other can't take all 28, and some applications will stay down until it is back.
+If a worker is lost, the others have enough disk slots for its volumes, but may not have enough memory for all its applications. Some can stay down until it is back.
 :::
 
 ## Replacing a disk
