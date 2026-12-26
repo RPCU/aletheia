@@ -259,6 +259,22 @@ The create form has a **Preview YAML** button that renders the exact `Cluster` m
 
 The OIDC application is managed by Crossplane (`clusters/mgmt/crossplane/zitadel/oidc-chihiro.yaml`). Client credentials are plumbed into the Deployment via External Secrets.
 
+## Terminal
+
+The **Terminal** button on a cluster's card or page opens a prompt on that cluster in the browser. It uses your own login, so you can do exactly what your downloaded kubeconfig would let you do. The button only shows when the cluster gives you some rights.
+
+- **Cluster commands:** `kubectl`, `sofka` (a full-screen view of the cluster), `flux` and `sveltosctl`.
+- **Filters**, joined with `|`: `jq`, `yq`, `grep`, `sed`, `awk`, `less`, `head`, `tail`, `sort`, `uniq`, `wc`, `cut` and `tr`.
+- **Also:** Tab completes, `ns <namespace>` changes namespace, `help` lists the commands, `exit` leaves.
+
+```sh
+kubectl get pods -A -o json | jq -r '.items[].metadata.name' | sort | less
+```
+
+It is not a Linux shell: there are no files, variables, `;` or `>`. `kubectl edit` does not work for that reason; use `kubectl apply -f -`, paste the YAML, then press Ctrl+D.
+
+Each terminal is a throwaway pod, removed when you leave. You can have three open. They close after 30 minutes without typing, and after 2 hours at most. If the button is missing on a cluster you can normally use, sign out and in again.
+
 ## Runtime configuration (environment variables)
 
 Environment variables in the Deployment wire up secrets and runtime dependencies. Where an env var maps to a `config.yaml` key, **the env var wins when set** — this is how per-environment values and secrets are injected without editing the ConfigMap.
