@@ -265,13 +265,14 @@ The **Terminal** button on a cluster's card or page opens a prompt on that clust
 
 - **Cluster commands:** `kubectl`, `sofka` (a full-screen view of the cluster), `flux` and `sveltosctl`.
 - **Filters**, joined with `|`: `jq`, `yq`, `grep`, `sed`, `awk`, `less`, `head`, `tail`, `sort`, `uniq`, `wc`, `cut` and `tr`.
-- **Also:** Tab completes, `ns <namespace>` changes namespace, `help` lists the commands, `exit` leaves.
+- **Shortcuts:** `k` for `kubectl`, `k9s` for `sofka`. Tab completes commands, options and names from the cluster.
+- **Also:** `ns <namespace>` changes namespace, `help` lists the commands, `exit` leaves.
 
 ```sh
 kubectl get pods -A -o json | jq -r '.items[].metadata.name' | sort | less
 ```
 
-It is not a Linux shell: there are no files, variables, `;` or `>`. `kubectl edit` does not work for that reason; use `kubectl apply -f -`, paste the YAML, then press Ctrl+D.
+It is not a Linux shell: there are no variables, `;` or `>`, and no text editor. `kubectl edit` does not work for that reason; use `kubectl apply -f -`, paste the YAML, then press Ctrl+D.
 
 Each terminal is a throwaway pod, removed when you leave. You can have three open. They close after 30 minutes without typing, and after 2 hours at most. If the button is missing on a cluster you can normally use, sign out and in again.
 
