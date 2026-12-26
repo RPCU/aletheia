@@ -9,7 +9,7 @@ People log in to RPCU services with one account, managed by [Zitadel](https://zi
 | `public-user`  | Normal use of the public applications                   |
 | `public-admin` | Admin rights in the public applications that support it |
 | `rpcu-admin`   | Infrastructure tools, including Vault                   |
-| `kube-user`    | Read access to the management cluster                   |
+| `kube-user`    | Clusters that list this group, such as the test cluster |
 | `kube-admin`   | Administrator access to the clusters                    |
 
 Zitadel puts them in the `groups` claim of the login token. The groups themselves are declared in Argus (`clusters/openstack/crossplane/zitadel/`).
