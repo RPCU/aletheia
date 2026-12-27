@@ -16,6 +16,7 @@
 | AirTrail      | [airtrail.rpcu.io](https://airtrail.rpcu.io)       | Flight log                                                    |
 | Vaultwarden   | [vaultwarden.rpcu.io](https://vaultwarden.rpcu.io) | Passwords, works with the Bitwarden apps                      |
 | Party         | [party.rpcu.io](https://party.rpcu.io)             | YouTube together with friends, in sync, from an invite link   |
+| Jobs          | [jobs.rpcu.io](https://jobs.rpcu.io)               | Bots that find jobs and post them on Discord                  |
 | SparkyFitness | [fit.rpcu.io](https://fit.rpcu.io)                 | Fitness and nutrition                                         |
 | zot           | [zot.rpcu.io](https://zot.rpcu.io)                 | Container registry                                            |
 | Chihiro       | [chihiro.rpcu.io](https://chihiro.rpcu.io)         | [Create and manage clusters](../workload-clusters/chihiro.md) |
