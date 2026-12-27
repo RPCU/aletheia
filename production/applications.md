@@ -17,7 +17,6 @@
 | Vaultwarden   | [vaultwarden.rpcu.io](https://vaultwarden.rpcu.io) | Passwords, works with the Bitwarden apps                      |
 | Party         | [party.rpcu.io](https://party.rpcu.io)             | YouTube together with friends, in sync, from an invite link   |
 | SparkyFitness | [fit.rpcu.io](https://fit.rpcu.io)                 | Fitness and nutrition                                         |
-| ntfy          | [ntfy.rpcu.io](https://ntfy.rpcu.io)               | Push notifications                                            |
 | zot           | [zot.rpcu.io](https://zot.rpcu.io)                 | Container registry                                            |
 | Chihiro       | [chihiro.rpcu.io](https://chihiro.rpcu.io)         | [Create and manage clusters](../workload-clusters/chihiro.md) |
 
