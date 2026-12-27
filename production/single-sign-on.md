@@ -28,8 +28,6 @@ An `oauth2-proxy` stands in front of it and only lets logged-in users through. T
 
 The redirect address is always `https://<app>.production.rpcu.lan/oauth2/callback`.
 
-ntfy is the exception: it has its own accounts, because phones and scripts connect to it with tokens.
-
 ## Local logins are hidden
 
 Password forms are hidden or disabled on applications that support Zitadel, so there is one way in. Emergency administrator passwords, where they exist, are kept in Vault.
