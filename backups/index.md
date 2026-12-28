@@ -16,10 +16,14 @@ Without the first two, the backups **cannot be read by anyone**. Store them in a
 | What                                                                                                                                                                 | How                                                              | When (UTC)    | Repository       |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------- | ---------------- |
 | Vault                                                                                                                                                                | Raft snapshot                                                    | 01:50         | `vault-mgmt`     |
-| Postgres: Dawarich, AirTrail, SparkyFitness, Jellystat, Twenty                                                                                                       | `pg_dump`                                                        | 02:10 – 02:50 | `postgres-<app>` |
+| Postgres: Dawarich, AirTrail, SparkyFitness, Jellystat, Twenty, Vaultwarden, Paperless-ngx                                                                           | `pg_dump`                                                        | 02:10 – 03:10 | `postgres-<app>` |
 | Volumes: Jellyfin, Seerr, Radarr, Sonarr, Prowlarr, Bazarr, Komga, Omnibus, qBittorrent, Jellysweep, and the uploads of Dawarich, AirTrail, SparkyFitness and Twenty | Volume snapshot, with [VolSync](https://volsync.readthedocs.io/) | 04:15 – 06:03 | `<volume name>`  |
 
-Each keeps **7 daily and 4 weekly** copies. All of them are encrypted by [restic](https://restic.net/) before leaving the cluster.
+Each keeps **7 daily and 4 weekly** copies.
+
+The documents of Paperless-ngx are saved more often: every 6 hours it writes its own export (documents plus a list of everything known about them), and its volume is backed up 30 minutes later. It keeps 8 six-hourly, 14 daily, 8 weekly and 12 monthly copies. To restore, import the export into an empty Paperless-ngx of the same version.
+
+All of them are encrypted by [restic](https://restic.net/) before leaving the cluster.
 
 ## What is not
 
