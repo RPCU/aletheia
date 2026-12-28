@@ -208,7 +208,10 @@ export default defineConfig({
         },
         {
           text: 'Services',
-          items: [{ text: 'Actual Budget', link: '/services/actual-budget' }],
+          items: [
+            { text: 'Actual Budget', link: '/services/actual-budget' },
+            { text: 'Paperless-ngx', link: '/services/paperless' },
+          ],
         },
         {
           text: 'Infrastructure Notes',
