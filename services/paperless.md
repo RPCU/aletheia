@@ -47,6 +47,8 @@ Open `https://<name>.paperless.production.rpcu.lan/lock/`, pick the PDF and a pa
 - **A lost password can't be recovered.** Save it in [Vaultwarden](https://vaultwarden.rpcu.io) first.
 - Paperless can't read a locked file: no search in its text, no preview. Its title and tags stay readable by the admins, so keep secrets out of them.
 
+To send a locked paper to someone, open the **Unlock** tab: pick it from your Paperless or your device, type its password, and download an open copy. This also happens on your device only, and the one in Paperless stays locked. Delete the open copy once it is sent.
+
 ## Backups
 
 Every 6 hours the server writes an export of everything, and its volume is copied to RPCU's off-site storage 30 minutes later: 8 six-hourly, 14 daily, 8 weekly and 12 monthly copies. Keep the original of an important paper for a day. To restore, ask an RPCU admin.
