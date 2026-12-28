@@ -33,6 +33,7 @@ All of these need a Zitadel login and are at `<name>.production.rpcu.lan`.
 | qBittorrent                     | Downloads, through a VPN                                         |
 | Jellystat                       | Jellyfin statistics                                              |
 | Twenty                          | Customers, contacts and deals (CRM)                              |
+| Paperless-ngx                   | Scanned papers, searchable                                       |
 | [VolSync](../backups/web-ui.md) | Backups of volumes and databases: view, start, download, restore |
 | [Garage](../backups/garage.md)  | Backup storage administration                                    |
 
