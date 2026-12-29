@@ -58,9 +58,8 @@ To send a locked paper to someone, open the **Unlock** tab: pick it from your Pa
 
 ## Make a dossier
 
-To send several papers at once, for example to rent a flat, choose **Make a dossier** in the menu. It ticks the papers that fit, says which are missing or too old, and gives you one zip to download. Your browser makes it on your device; nothing is sent.
+To send several papers at once, choose **Make a dossier** in the menu. Find them by words in their title or text, tags, type, correspondent, storage path, field or date, pick the ones you want, and download them as one zip. Your browser makes it on your device; nothing is sent.
 
-- It finds papers by title, type, tags and correspondent, not by the text in them. Add any other one with the search box.
 - **Look through the files before you send them.** They are the originals, with everything in them, such as notes on a PDF.
 - The zip has no password.
 - A locked paper stays locked in the zip, unless you type its password.
