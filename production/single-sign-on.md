@@ -24,7 +24,7 @@ If the application maps groups to roles, enable role assertion on its `Oidc` res
 
 ### The application does not
 
-An `oauth2-proxy` stands in front of it and only lets logged-in users through. The `HTTPRoute` points at the proxy, never at the application. Radarr, Sonarr, Prowlarr, Bazarr, qBittorrent, Jellystat and the Garage UI work this way.
+An `oauth2-proxy` stands in front of it and only lets logged-in users through. The `HTTPRoute` points at the proxy, never at the application. Radarr, Sonarr, Chaptarr, Prowlarr, Bazarr, qBittorrent, Jellystat and the Garage UI work this way.
 
 The redirect address is always `https://<app>.production.rpcu.lan/oauth2/callback`.
 
