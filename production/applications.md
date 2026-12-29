@@ -10,7 +10,7 @@
 | Jellyfin      | [jellyfin.rpcu.io](https://jellyfin.rpcu.io)       | Watch films and series                                        |
 | Seerr         | [seerr.rpcu.io](https://seerr.rpcu.io)             | Request films and series                                      |
 | Jellysweep    | [jellysweep.rpcu.io](https://jellysweep.rpcu.io)   | See what will be deleted, keep or request deletion            |
-| Komga         | [komga.rpcu.io](https://komga.rpcu.io)             | Read comics and manga                                         |
+| Komga         | [komga.rpcu.io](https://komga.rpcu.io)             | Read comics, manga and books                                  |
 | Omnibus       | [omnibus.rpcu.io](https://omnibus.rpcu.io)         | Request and manage comics                                     |
 | Dawarich      | [dawarich.rpcu.io](https://dawarich.rpcu.io)       | Location history                                              |
 | AirTrail      | [airtrail.rpcu.io](https://airtrail.rpcu.io)       | Flight log                                                    |
