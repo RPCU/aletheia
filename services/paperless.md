@@ -56,6 +56,15 @@ Phone apps don't have these buttons: use the website, or `https://<name>.paperle
 
 To send a locked paper to someone, open the **Unlock** tab: pick it from your Paperless or your device, type its password, and download an open copy. This also happens on your device only, and the one in Paperless stays locked. Delete the open copy once it is sent.
 
+## Make a dossier
+
+To send several papers at once, for example to rent a flat, choose **Make a dossier** in the menu. It ticks the papers that fit, says which are missing or too old, and gives you one zip to download. Your browser makes it on your device; nothing is sent.
+
+- It finds papers by title, type, tags and correspondent, not by the text in them. Add any other one with the search box.
+- **Look through the files before you send them.** They are the originals, with everything in them, such as notes on a PDF.
+- The zip has no password.
+- A locked paper stays locked in the zip, unless you type its password.
+
 ## Backups
 
 Every 6 hours the server writes an export of everything, and its volume is copied to RPCU's off-site storage 30 minutes later: 8 six-hourly, 14 daily, 8 weekly and 12 monthly copies. Keep the original of an important paper for a day. To restore, ask an RPCU admin.
