@@ -40,12 +40,19 @@ Then list the file in `kustomization.yaml` next to it and open a pull request, o
 
 Drop a PDF or a photo on the page. From a phone, scan with any scanner app, then upload the PDF, or use a Paperless app with a token from your Paperless profile (NetBird must be on).
 
-## Lock a PDF first
+## Lock papers with a password
 
-Open `https://<name>.paperless.production.rpcu.lan/lock/`, pick the PDF and a password. Your browser locks it on your device (AES-256) and sends only the locked file. Nobody can open it without the password, not even RPCU's admins.
+Everything happens in your browser, on your device (AES-256): your password is never sent. Nobody can open a locked file without it, not even RPCU's admins.
+
+- **A new paper:** choose **Lock and upload** in the menu. Only the locked file is sent.
+- **A paper already in Paperless:** open it and press **Lock**. This adds a locked copy with the same title, labels and notes. Check that your password opens it, then move the original to the trash. The unlocked original stays in the trash until you empty it, and in older backups until they expire (up to a year).
+- **To send a locked paper to someone:** open it and press **Unlock** to download a copy without the password. The one in Paperless stays locked.
+
+Phone apps don't have these buttons: use the website, or `https://<name>.paperless.production.rpcu.lan/lock/`.
 
 - **A lost password can't be recovered.** Save it in [Vaultwarden](https://vaultwarden.rpcu.io) first.
-- Paperless can't read a locked file: no search in its text, no preview. Its title and tags stay readable by the admins, so keep secrets out of them.
+- Locked files get the tag `Locked`.
+- Paperless can't read a locked file: no search in its text. The website asks for the password to show it. Its title and tags stay readable by the admins, so keep secrets out of them.
 
 ## Backups
 
