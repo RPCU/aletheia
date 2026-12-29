@@ -28,6 +28,7 @@ All of these need a Zitadel login and are at `<name>.production.rpcu.lan`.
 | Application                     | Purpose                                                          |
 | ------------------------------- | ---------------------------------------------------------------- |
 | Radarr, Sonarr                  | Film and series library management                               |
+| Chaptarr                        | Book library; its ebooks are read in Komga                       |
 | Prowlarr                        | Indexers for the applications above                              |
 | Bazarr                          | Subtitles                                                        |
 | qBittorrent                     | Downloads, through a VPN                                         |
