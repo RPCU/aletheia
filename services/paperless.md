@@ -1,6 +1,6 @@
 # Paperless-ngx
 
-[Paperless-ngx](https://docs.paperless-ngx.com/) keeps scanned papers: it reads the text in them (French, English and Japanese), so you can search and sort them. RPCU runs **one server per person**:
+[Paperless-ngx](https://docs.paperless-ngx.com/) keeps scanned papers: it reads the text in them (French, English, Japanese and Vietnamese), so you can search and sort them. RPCU runs **one server per person**:
 
 - each server lives at `https://<name>.paperless.production.rpcu.lan`;
 - it is only reachable over the [NetBird VPN](/infrastructure-notes/netbird-vpn);
