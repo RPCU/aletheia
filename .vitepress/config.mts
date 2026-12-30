@@ -191,6 +191,7 @@ export default defineConfig({
             { text: 'Restoring', link: '/backups/restore' },
             { text: 'Garage', link: '/backups/garage' },
             { text: 'Google Drive copy', link: '/backups/google-drive' },
+            { text: 'Everything is down', link: '/backups/everything-down' },
           ],
         },
         {

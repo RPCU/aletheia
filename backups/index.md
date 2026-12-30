@@ -10,6 +10,8 @@ Without the first two, the backups **cannot be read by anyone**. Store them in a
 3. the **Garage access key, secret and `ca.crt`**: replaceable, but having them saves time
 4. access to the **Google account** that holds the [second copy](./google-drive.md)
 
+If everything is down, start with [Everything is down](./everything-down.md).
+
 :::
 
 ## What is backed up
@@ -58,12 +60,12 @@ The definitions are in Atlas (`infrastructure/backups/`), and in Argus for Vault
 
 Grafana sends a Discord message when:
 
-| Alert                  | Meaning                                                     |
-| ---------------------- | ----------------------------------------------------------- |
-| `BackupVolumeFailing`  | A volume backup has been failing or stuck for 2 hours       |
-| `BackupVolumeMissed`   | A volume backup didn't complete on schedule                 |
-| `BackupDatabaseMissed` | The last good Postgres or Vault backup is over 27 hours old |
-| `BackupControllerDown` | VolSync has stopped reporting                               |
+| Alert                  | Meaning                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| `BackupVolumeFailing`  | A volume backup has been failing or stuck for 2 hours                              |
+| `BackupVolumeMissed`   | A volume backup didn't complete on schedule                                        |
+| `BackupDatabaseMissed` | The last good Postgres or Vault backup, or Google Drive copy, is over 27 hours old |
+| `BackupControllerDown` | VolSync has stopped reporting                                                      |
 
 To look yourself, open the [web interface](./web-ui.md), or:
 
