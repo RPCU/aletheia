@@ -190,6 +190,7 @@ export default defineConfig({
             { text: 'Web interface', link: '/backups/web-ui' },
             { text: 'Restoring', link: '/backups/restore' },
             { text: 'Garage', link: '/backups/garage' },
+            { text: 'Google Drive copy', link: '/backups/google-drive' },
           ],
         },
         {

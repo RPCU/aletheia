@@ -8,6 +8,7 @@ Without the first two, the backups **cannot be read by anyone**. Store them in a
 1. the **restic password**: it encrypts every backup
 2. at least **2 of the 3 Vault unseal keys**: a restored Vault stays locked without them
 3. the **Garage access key, secret and `ca.crt`**: replaceable, but having them saves time
+4. access to the **Google account** that holds the [second copy](./google-drive.md)
 
 :::
 
@@ -35,7 +36,7 @@ All of them are encrypted by [restic](https://restic.net/) before leaving the cl
 | etcd                                   | Deliberate choice. The Kamaji datastores have a daily local snapshot (7 kept), on the same Ceph storage |
 | The developer platform's database      | Not yet                                                                                                 |
 
-There is also only **one** off-site copy. Losing `sunraku` loses the backups, though not the live data.
+A second copy of everything goes to [Google Drive](./google-drive.md) every day, so losing `sunraku` too doesn't lose the backups.
 
 ## How it works
 
@@ -43,6 +44,8 @@ There is also only **one** off-site copy. Losing `sunraku` loses the backups, th
 volume ── snapshot ──► VolSync ─┐
 Postgres ── pg_dump ────────────┼─► restic (encrypts) ── HTTPS ──► Garage on sunraku
 Vault ── Raft snapshot ─────────┘
+                                                                      │
+                                                                      └─ daily copy ──► Google Drive
 ```
 
 - **Volumes** are copied from a snapshot, so applications keep running.

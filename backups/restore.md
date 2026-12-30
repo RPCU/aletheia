@@ -148,7 +148,9 @@ If the bare-metal servers are lost but `sunraku` survives, rebuild in this order
 5. **Production cluster**: Argus and Atlas recreate it from Git
 6. **Volumes and databases**, from their backups
 
-`sunraku` only accepts known addresses. If the new servers have different ones, update `allowedClients` in Hephaestus **and** the hosting provider's firewall first.
+`sunraku` only accepts known addresses. If the new servers have different ones, update `allowedClients` in Hephaestus **and** the hosting provider's firewall first. Or, faster, read the backups from the [Google Drive copy](./google-drive.md#restoring-from-google-drive), which any computer can reach.
+
+**If `sunraku` is gone too**, everything is in the [Google Drive copy](./google-drive.md#restoring-from-google-drive): the same steps apply, with the backups downloaded from there.
 
 ## What has been tested
 
