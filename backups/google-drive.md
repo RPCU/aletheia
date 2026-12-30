@@ -50,17 +50,17 @@ rclone authorize drive "$(printf '{"client_id":"%s","client_secret":"%s","scope"
   'CLIENT_ID' 'CLIENT_SECRET' | base64 | tr -d '\n')"
 ```
 
-Sign in with the Google account that will hold the copy. rclone then prints a token: a line starting with `{"access_token":`.
+Sign in with the Google account that will hold the copy. rclone then prints the token: in recent versions, a long line starting with `eyJ` between `Paste the following` markers; in older ones, a line starting with `{"access_token":`. Either works as it is.
 
 **3. Store it in Vault** at `secrets-production/backups/gdrive`, from Vault's web interface:
 
-| Key             | Value                         |
-| --------------- | ----------------------------- |
-| `client-id`     | the client ID                 |
-| `client-secret` | the client secret             |
-| `token`         | the whole line rclone printed |
+| Key             | Value                              |
+| --------------- | ---------------------------------- |
+| `client-id`     | the client ID                      |
+| `client-secret` | the client secret                  |
+| `token`         | the token line, exactly as printed |
 
-**4. Turn it on**: in Atlas, remove `suspend: true` from `infrastructure/backups/offsite/cronjob.yaml`, and add `offsite-copy` to the `BackupDatabaseMissed` alert in Argus.
+**4. Turn it on**: in Atlas, remove `suspend: true` from `infrastructure/backups/offsite/cronjob.yaml` (done on 2026-12-30; the alert already watches it).
 
 ::: danger Keep the Google account safe
 Whoever controls it can delete the copy. Use a strong password and two-step verification.
@@ -68,27 +68,7 @@ Whoever controls it can delete the copy. Use a strong password and two-step veri
 
 ## Restoring from Google Drive
 
-No cluster and no `sunraku` are needed: any computer with [restic](https://restic.net/) and the **restic password** will do.
-
-**1. Download one backup's folder**, for example `postgres-twenty`, from `rpcu-backups/current` on [drive.google.com](https://drive.google.com). Or, with rclone set up as in step 2 above:
-
-```bash
-rclone copy gdrive:rpcu-backups/current/postgres-twenty ./postgres-twenty
-```
-
-**2. Read it with restic:**
-
-```bash
-export RESTIC_PASSWORD='…'       # from the password manager
-restic -r ./postgres-twenty snapshots
-restic -r ./postgres-twenty restore latest --target ./restore
-```
-
-Vault's own backup is the folder `vault-mgmt`: restore it as described in [Restoring](./restore.md#vault).
-
-::: tip A backup removed in the last 30 days
-Its files are in `rpcu-backups/deleted/<date>`. Copy them back into the backup's folder, then run `restic -r <folder> snapshots` again.
-:::
+No cluster, no `sunraku` and no Vault are needed: follow [Everything is down](./everything-down.md). It downloads the backups, decrypts them with the restic password, and reads Vault's own backup.
 
 ## Checking it
 
@@ -97,4 +77,4 @@ kubectl -n backups-offsite get cronjob offsite-copy             # last success
 kubectl -n backups-offsite logs job/<latest job>                # what was copied, free space left
 ```
 
-Once it is turned on, `BackupDatabaseMissed` sends a Discord message when the last good copy is over 27 hours old.
+`BackupDatabaseMissed` sends a Discord message when the last good copy is over 27 hours old.
