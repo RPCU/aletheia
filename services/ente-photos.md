@@ -68,4 +68,4 @@ If you turn on **email verification** as a second factor in Ente's settings, its
 
 - The phone apps can back up your camera roll automatically.
 - Shared albums work between RPCU accounts, by email address.
-- Photos are backed up every night, encrypted again, to RPCU's backup server and to an offsite copy.
+- **Photos are not backed up by RPCU for now**, and are stored in a single copy: keep your originals (on your phone or another disk) until a backup is in place. Accounts and their keys are backed up every night.
