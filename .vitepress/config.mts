@@ -212,6 +212,7 @@ export default defineConfig({
           text: 'Services',
           items: [
             { text: 'Actual Budget', link: '/services/actual-budget' },
+            { text: 'Ente Photos', link: '/services/ente-photos' },
             { text: 'Paperless-ngx', link: '/services/paperless' },
           ],
         },
