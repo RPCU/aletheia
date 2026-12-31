@@ -10,18 +10,24 @@
 Nobody, not even RPCU's admins, can read your photos or reset your master password. When you create your account, Ente shows a **recovery key**: keep it somewhere safe (a password manager like [Vaultwarden](https://vaultwarden.rpcu.io)). Without your master password and your recovery key, your photos are lost.
 :::
 
-## Create an account
+## First visit (web)
 
-Ente asks you to confirm your email with a code. RPCU sends no email: you read the code on [photos-code.rpcu.io](https://photos-code.rpcu.io) instead, after signing in with your RPCU (GitHub) account. The page only shows codes for **the email of your RPCU account**, so use that same email in Ente.
-
-1. Point the app at RPCU's server (on the phone and desktop apps; the web app already is):
-   - on the first screen, **tap the screen 7 times**;
-   - enter `https://photos-api.rpcu.io` as the server endpoint and save.
-2. Choose **Sign up**, enter the email of your RPCU account and choose a master password. It is separate from your RPCU (GitHub) login.
-3. On **Confirm with RPCU**, click **Sign in with RPCU to get your code** (on the phone apps, open [photos-code.rpcu.io](https://photos-code.rpcu.io)), sign in, and copy the code into Ente. Codes expire after a few minutes; ask the app for a new one if needed.
+1. Open [photos.rpcu.io](https://photos.rpcu.io). It sends you through the RPCU login (GitHub) and comes back with the email of your RPCU account, grayed: it can't be changed there.
+2. On **Set your master password**, choose your master password. It is separate from your RPCU (GitHub) login and never leaves your device.
+3. The confirmation code is fetched from your RPCU account and filled in for you.
 4. Save the recovery key Ente shows.
 
-Signing in later only needs your email and master password, no code. If you turn on **email verification** as a second factor in Ente's settings, the codes come from the same page.
+Later visits: the RPCU login again, then your master password. To use another RPCU account, choose **Use another RPCU account** under the email.
+
+## Phone and desktop apps
+
+The apps can't do the RPCU login themselves, so you confirm your email with a code read on [photos-code.rpcu.io](https://photos-code.rpcu.io). It only shows codes for **the email of your RPCU account**: use that same email in the app. You can also create your account on the web first, then just log in on the apps.
+
+1. Point the app at RPCU's server: on the first screen, **tap the screen 7 times**, enter `https://photos-api.rpcu.io` as the server endpoint and save.
+2. Enter the email of your RPCU account and your master password (or choose a new one).
+3. When the app asks for a code, open [photos-code.rpcu.io](https://photos-code.rpcu.io), sign in, and copy the code. Codes expire after a few minutes; ask the app for a new one if needed.
+
+Logging in on the apps later only needs your email and master password. If you turn on **email verification** as a second factor in Ente's settings, the codes come from the same page.
 
 ## Apps
 
