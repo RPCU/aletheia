@@ -16,11 +16,11 @@ If everything is down, start with [Everything is down](./everything-down.md).
 
 ## What is backed up
 
-| What                                                                                                                                                                                        | How                                                              | When (UTC)    | Repository       |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------- | ---------------- |
-| Vault                                                                                                                                                                                       | Raft snapshot                                                    | 01:50         | `vault-mgmt`     |
-| Postgres: Dawarich, AirTrail, SparkyFitness, Jellystat, Twenty, Vaultwarden, Ente Photos, Paperless-ngx                                                                                     | `pg_dump`                                                        | 02:10 – 03:10 | `postgres-<app>` |
-| Volumes: Jellyfin, Seerr, Radarr, Sonarr, Chaptarr, Prowlarr, Bazarr, Komga, Omnibus, qBittorrent, Jellysweep, Ente Photos, and the uploads of Dawarich, AirTrail, SparkyFitness and Twenty | Volume snapshot, with [VolSync](https://volsync.readthedocs.io/) | 04:15 – 06:15 | `<volume name>`  |
+| What                                                                                                                                                                           | How                                                              | When (UTC)    | Repository       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | ------------- | ---------------- |
+| Vault                                                                                                                                                                          | Raft snapshot                                                    | 01:50         | `vault-mgmt`     |
+| Postgres: Dawarich, AirTrail, SparkyFitness, Jellystat, Twenty, Vaultwarden, Ente Photos, Paperless-ngx                                                                        | `pg_dump`                                                        | 02:10 – 03:10 | `postgres-<app>` |
+| Volumes: Jellyfin, Seerr, Radarr, Sonarr, Chaptarr, Prowlarr, Bazarr, Komga, Omnibus, qBittorrent, Jellysweep, and the uploads of Dawarich, AirTrail, SparkyFitness and Twenty | Volume snapshot, with [VolSync](https://volsync.readthedocs.io/) | 04:15 – 06:15 | `<volume name>`  |
 
 Each keeps **7 daily and 4 weekly** copies.
 
