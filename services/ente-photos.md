@@ -21,19 +21,45 @@ Later visits: the RPCU login again, then your master password. To use another RP
 
 ## Phone and desktop apps
 
-The apps can't do the RPCU login themselves, so you confirm your email with a code read on [photos-code.rpcu.io](https://photos-code.rpcu.io). It only shows codes for **the email of your RPCU account**: use that same email in the app. You can also create your account on the web first, then just log in on the apps.
+The apps talk to Ente's own servers until you point them at RPCU's. The setting is **hidden** on purpose: you open it by tapping the first screen 7 times.
 
-1. Point the app at RPCU's server: on the first screen, **tap the screen 7 times**, enter `https://photos-api.rpcu.io` as the server endpoint and save.
-2. Enter the email of your RPCU account and your master password (or choose a new one).
-3. When the app asks for a code, open [photos-code.rpcu.io](https://photos-code.rpcu.io), sign in, and copy the code. Codes expire after a few minutes; ask the app for a new one if needed.
+### 1. Install the app
 
-Logging in on the apps later only needs your email and master password. If you turn on **email verification** as a second factor in Ente's settings, the codes come from the same page.
+| Where   | App                                                                                                                                                              |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android | **Ente Photos** on [Google Play](https://play.google.com/store/apps/details?id=io.ente.photos) or [F-Droid](https://f-droid.org/packages/io.ente.photos.fdroid/) |
+| iPhone  | **Ente Photos** on the [App Store](https://apps.apple.com/app/id1542026904)                                                                                      |
+| Desktop | **Ente** for Windows, macOS or Linux from [ente.com/download](https://ente.com/download)                                                                         |
+
+### 2. Point it at RPCU's server (once per device)
+
+1. Open the app. **Don't sign in or sign up yet.**
+2. On the first screen (the welcome screen with the pictures), **tap anywhere on the screen 7 times** in a row.
+3. **Developer settings** opens. In **Server endpoint**, enter exactly:
+
+   ```
+   https://photos-api.rpcu.io
+   ```
+
+4. Save. The app checks the address. Below the buttons of the welcome screen it now shows `photos-api.rpcu.io`: that's how you know it worked.
+
+::: tip Nothing happens?
+Tap on the welcome screen itself, not on a button, and quickly. If you already signed in to Ente's own servers, log out first: the setting is only on the welcome screen.
+:::
+
+### 3. Log in
+
+**Easiest: create your account on [photos.rpcu.io](https://photos.rpcu.io) first** (see [First visit](#first-visit-web)). Then, in the app, choose **Log in**, enter the email of your RPCU account and your master password. That's all.
+
+To create the account from the app instead: choose **Sign up**, enter the email of your RPCU account and choose a master password. The app asks for a code: open [photos-code.rpcu.io](https://photos-code.rpcu.io), sign in with RPCU, and copy the code. It only shows codes for **the email of your RPCU account**. Codes expire after a few minutes; ask the app for a new one if needed.
+
+If you turn on **email verification** as a second factor in Ente's settings, its codes come from the same page.
 
 ## Apps
 
 | Where           | How                                                             |
 | --------------- | --------------------------------------------------------------- |
-| Android, iPhone | The Ente Photos app from the store, server set as above         |
+| Android, iPhone | The Ente Photos app, server set as above                        |
 | Windows, macOS  | The Ente desktop app, server set as above                       |
 | Browser         | [photos.rpcu.io](https://photos.rpcu.io)                        |
 | Share an album  | Public links open on `photos-albums.rpcu.io`, no account needed |
