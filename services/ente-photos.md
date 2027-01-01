@@ -79,12 +79,12 @@ Good to know:
 
 - **You choose what each key may do**:
 
-  | Permission    | Lets the app                                                               | Needed by                       |
-  | ------------- | -------------------------------------------------------------------------- | ------------------------------- |
-  | See (always)  | show your photos, albums and places                                        | every app (Dawarich: only this) |
-  | Upload        | add new photos                                                             | TREK's photo upload             |
-  | Change        | favourite, archive, make and edit albums, fix a date, place or description | apps that edit                  |
-  | Move to trash | delete photos, always into Ente's trash (restorable for 30 days)           | apps that delete                |
+  | Permission    | Lets the app                                                               | Needed by                                                                      |
+  | ------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+  | See (always)  | show your photos, albums and places                                        | every app                                                                      |
+  | Upload        | add new photos                                                             | TREK's photo upload                                                            |
+  | Change        | favourite, archive, make and edit albums, fix a date, place or description | Dawarich's _Enrich photos_ (adds places to photos without one), apps that edit |
+  | Move to trash | delete photos, always into Ente's trash (restorable for 30 days)           | apps that delete                                                               |
 
   **Nothing can delete for good**, whatever the permissions. You can **remove** a permission at any time on the same page; **adding** one needs a new key (with your master password). Faces (People) are not available.
 
