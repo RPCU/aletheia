@@ -90,6 +90,8 @@ Ente encrypts your photos on your devices: without connecting, **nobody at RPCU 
 - **They are unlocked only while an app uses them**: when an app calls with your key, the bridge unlocks your keys in memory, and forgets them after an hour without requests. Someone who took over the bridge server during that time could read your photos: that's the price of letting other apps see them, like any self-hosted Immich.
 - **Someone with your API key** can see and change your photos until you press **New key** or **Disconnect**, but can never delete anything for good: deletes only move photos to Ente's trash (30 days).
 - **Your master password is never stored**: it's used once to connect.
+- **Connecting again (or New key) always gives a new key**, to paste into each app: the old key is what locked your keys, so it can't be kept.
+- **Disconnect** erases everything on RPCU's side. If no app used your key in the last hour, RPCU can't sign its Ente session out for you (your keys are locked by then): the page tells you to end it in Ente under **Settings → Active sessions**. Until then it's harmless: nothing can use it.
 - **People who don't connect keep Ente's full protection**, and you can go back to it at any time with **Disconnect**.
 
 ## Good to know
