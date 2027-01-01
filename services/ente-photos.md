@@ -64,6 +64,21 @@ If you turn on **email verification** as a second factor in Ente's settings, its
 | Browser         | [photos.rpcu.io](https://photos.rpcu.io)                        |
 | Share an album  | Public links open on `photos-albums.rpcu.io`, no account needed |
 
+## Your photos in other apps (Dawarich, TREK…)
+
+Apps that work with Immich can read your Ente photos through RPCU's bridge: Dawarich shows them on your map, TREK in your trips.
+
+1. Open [photos-link.rpcu.io](https://photos-link.rpcu.io), sign in with RPCU, enter your **master password** and click **Connect**.
+2. Copy the **API key** it shows (it is shown only once) and the address:
+   - **Dawarich**: Settings → Integrations → Immich, URL `http://ente-immich.ente.svc:8081`.
+   - **TREK** and other apps outside RPCU: their Immich settings, URL `https://photos-immich.rpcu.io`.
+3. Paste the key in the app's Immich settings.
+
+Good to know:
+
+- **Read-only**: apps can show your photos, albums and their places, never change or upload anything. Faces (People) are not available.
+- **While connected, RPCU's server can read your photos** to answer those apps. Only you can connect your account, and **Disconnect** on the same page removes everything. **New key** replaces a key you lost or shared by mistake.
+
 ## Good to know
 
 - The phone apps can back up your camera roll automatically.
