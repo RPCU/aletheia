@@ -78,7 +78,19 @@ Apps that work with Immich can use your Ente photos through RPCU's bridge: Dawar
 Good to know:
 
 - **Apps with your key can read and change your library**: show photos, albums and places, upload, favourite, archive, make albums, fix a date, place or description. **They can never delete for good**: a delete only moves photos to Ente's trash, where you can restore them for 30 days. Faces (People) are not available.
-- **While connected, RPCU's server can read your photos** to answer those apps. Only you can connect your account. **Disconnect** on the same page removes everything; **New key** replaces a key you lost or shared by mistake. Give your key only to apps you trust.
+- **Give your key only to apps you trust**: it is what lets an app into your photos. **Disconnect** on the same page removes everything at once.
+- **Last used**: the page shows when your key was last used, by which app, from inside RPCU or from the internet, and how many photos it read, uploaded, changed or moved to the trash. Check it now and then.
+- **Unused keys switch off** after 90 days without use. Connect again to get a new one.
+
+### What connecting means for your privacy
+
+Ente encrypts your photos on your devices: without connecting, **nobody at RPCU can ever see them**, not even an administrator. Apps like Dawarich and TREK don't speak Ente's encryption, so the bridge decrypts for them. Connecting gives up part of that guarantee, for your account only:
+
+- **Your keys are locked with your API key.** RPCU stores them encrypted with your API key, which it never keeps. At rest, nobody can unlock them, not even an administrator or someone who stole the database. This is also why **New key** asks for your master password again.
+- **They are unlocked only while an app uses them**: when an app calls with your key, the bridge unlocks your keys in memory, and forgets them after an hour without requests. Someone who took over the bridge server during that time could read your photos: that's the price of letting other apps see them, like any self-hosted Immich.
+- **Someone with your API key** can see and change your photos until you press **New key** or **Disconnect**, but can never delete anything for good: deletes only move photos to Ente's trash (30 days).
+- **Your master password is never stored**: it's used once to connect.
+- **People who don't connect keep Ente's full protection**, and you can go back to it at any time with **Disconnect**.
 
 ## Good to know
 
