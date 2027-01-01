@@ -9,9 +9,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "0cba06b44352f99f0c61a3aaaca0805eb77c9e9e",
-      "url": "https://github.com/didactiklabs/nixbook/archive/0cba06b44352f99f0c61a3aaaca0805eb77c9e9e.tar.gz",
-      "hash": "sha256-r4LPvjlgxvW1OSwxI6EWOhmFqA9hcrsZeL8JmKnAsrY="
+      "revision": "f5bcf3add460b91287c18ebbb0c7731df26e326d",
+      "url": "https://github.com/didactiklabs/nixbook/archive/f5bcf3add460b91287c18ebbb0c7731df26e326d.tar.gz",
+      "hash": "sha256-aCemPRhaQ7QVPXjpdUIBx5NLlKqDm1Am6F5soPD1IU8="
     }
   },
   "version": 8
