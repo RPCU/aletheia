@@ -33,8 +33,8 @@ Flux reconciles the following from `clusters/openstack/`:
 ```
 flux-operator → fluxcd (Flux 2.x)
 ├─> cilium (eBPF CNI, L2 LoadBalancer)
-├─> cert-manager → cert-manager-issuer (root-rpcu CA, *.rpcu.vpn)
-├─> trust-manager (distributes RPCU root CA)
+├─> cert-manager → cert-manager-issuer (rpcu-vpn CA, *.rpcu.vpn only)
+├─> trust-manager (distributes the RPCU CAs)
 ├─> gateway-api → kgateway-crds → kgateway (Gateway *.rpcu.vpn)
 ├─> crossplane (universal control plane)
 ├─> external-secrets

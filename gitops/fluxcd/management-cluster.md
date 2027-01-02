@@ -56,7 +56,7 @@ The OpenStack cluster is **not managed by CAPI** — it runs on baremetal nodes 
 | **Infrastructure**  | OpenStack VMs via CAPO               | Baremetal (Hetzner dedicated servers)  |
 | **LoadBalancer**    | OpenStack CCM via Octavia            | Cilium L2 announcements                |
 | **DNS**             | `*.mgmt.rpcu.lan`                    | `*.rpcu.vpn`                           |
-| **Root CA**         | `root-mgmt` (independent)            | `root-rpcu`                            |
+| **Root CA**         | `root-mgmt` (independent)            | `rpcu-vpn` (limited to `*.rpcu.vpn`)   |
 | **Cilium socketLB** | `hostNamespaceOnly: false` (default) | `hostNamespaceOnly: true` (nested VMs) |
 | **CAPI**            | Self-managing (runs CAPI providers)  | Not involved                           |
 
